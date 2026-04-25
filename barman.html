@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Barmana - Studenciak</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Dodatkowe style specyficzne dla panelu zarządzania */
+        .panel-container { padding: 40px; max-width: 1200px; margin: 0 auto; }
+        .sekcja-barmana { 
+            background: #1a1a1a; 
+            padding: 25px; 
+            border-radius: 15px; 
+            border: 1px solid #333; 
+            margin-bottom: 30px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .tabela-zamowien { width: 100%; border-collapse: collapse; margin-top: 15px; color: white; }
+        .tabela-zamowien th { color: #ff9800; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; }
+        .tabela-zamowien th, .tabela-zamowien td { padding: 15px; text-align: left; border-bottom: 1px solid #333; }
+        
+        .numer-stolika { 
+            background: #ff9800; 
+            color: black; 
+            padding: 5px 12px; 
+            border-radius: 8px; 
+            font-weight: bold; 
+            font-size: 1.1rem; 
+        }
+
+        .btn-akcja { padding: 8px 15px; border-radius: 6px; border: none; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .btn-gotowe { background: #4CAF50; color: white; }
+        .btn-gotowe:hover { background: #45a049; }
+        .btn-anuluj { background: #f44336; color: white; }
+        .btn-anuluj:hover { background: #d32f2f; }
+        
+        small { color: #888; }
+    </style>
+</head>
+<body>
+
+    <nav class="pasek-nawigacji">
+        <div class="logo">🎓🍻 PANEL PRACOWNIKA</div>
+        <div class="nawigacja-prawa">
+            <a href="index.html" style="color: white; text-decoration: none; font-weight: bold;">Wróć do Baru</a>
+        </div>
+    </nav>
+
+    <div class="panel-container">
+        
+        <div class="sekcja-barmana">
+            <h2 style="color: #ff9800; margin-top: 0;">🍔 Zamówienia do wydania</h2>
+            <table class="tabela-zamowien">
+                <thead>
+                    <tr>
+                        <th>Stolik</th>
+                        <th>Produkt</th>
+                        <th>Klient</th>
+                        <th>Czas</th>
+                        <th>Akcja</th>
+                    </tr>
+                </thead>
+                <tbody id="body-zamowienia">
+                    </tbody>
+            </table>
+        </div>
+
+        <div class="sekcja-barmana">
+            <h2 style="color: #ff9800; margin-top: 0;">📅 Aktywne Rezerwacje</h2>
+            <table class="tabela-zamowien">
+                <thead>
+                    <tr>
+                        <th>Loża</th>
+                        <th>Klient</th>
+                        <th>Data i Godzina</th>
+                        <th>Akcje Zarządzania</th>
+                    </tr>
+                </thead>
+                <tbody id="body-rezerwacje">
+                    </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+        function odswiezDane() {
+            const zamowienia = JSON.parse(localStorage.getItem('zamowienia_barman')) || [];
+            const bodyZamowienia = document.getElementById('body-zamowienia');
+            const bodyRezerwacje = document.getElementById('body-rezerwacje');
+
+            bodyZamowienia.innerHTML = "";
+            bodyRezerwacje.innerHTML = "";
+
+            if (zamowienia.length === 0) {
+                bodyZamowienia.innerHTML = "<tr><td colspan='5' style='text-align:center; color:#666;'>Brak oczekujących zamówień.</td></tr>";
+                bodyRezerwacje.innerHTML = "<tr><td colspan='4' style='text-align:center; color:#666;'>Brak aktywnych rezerwacji.</td></tr>";
+            }
+
+            zamowienia.forEach((order, orderIndex) => {
+                order.produkty.forEach((produkt, produktIndex) => {
+                    const tr = document.createElement('tr');
+
+                    if (produkt.typ === 'jedzenie') {
+                        tr.innerHTML = `
+                            <td><span class="numer-stolika">${order.stolik || '---'}</span></td>
+                            <td><b style="font-size: 1.1rem;">${produkt.nazwa}</b></td>
+                            <td><small>${order.klient}</small></td>
+                            <td><small>${order.dataZamowienia}</small></td>
+                            <td>
+                                <button class="btn-akcja btn-gotowe" onclick="usunPojedynczaPozycje(${orderIndex}, ${produktIndex})">WYDANO</button>
+                            </td>
+                        `;
+                        bodyZamowienia.appendChild(tr);
+                    } else if (produkt.typ === 'rezerwacja') {
+                        tr.innerHTML = `
+                            <td><b style="color: #ff9800;">${produkt.nazwa}</b></td>
+                            <td><small>${order.klient}</small></td>
+                            <td>${produkt.data} <span style="color: #ff9800;">o ${produkt.godzina}</span></td>
+                            <td>
+                                <button class="btn-akcja btn-gotowe" onclick="zakonczPojedynczaRezerwacje(${orderIndex}, ${produktIndex}, '${produkt.nazwa}')">ZREALIZOWANO</button>
+                                <button class="btn-akcja btn-anuluj" onclick="zakonczPojedynczaRezerwacje(${orderIndex}, ${produktIndex}, '${produkt.nazwa}', true)">ANULUJ</button>
+                            </td>
+                        `;
+                        bodyRezerwacje.appendChild(tr);
+                    }
+                });
+            });
+        }
+
+        // Usuwanie pojedynczego produktu z listy zamówień
+        function usunPojedynczaPozycje(orderIndex, produktIndex) {
+            let zamowienia = JSON.parse(localStorage.getItem('zamowienia_barman'));
+            
+            // Usuwamy tylko ten jeden produkt
+            zamowienia[orderIndex].produkty.splice(produktIndex, 1);
+
+            // Jeśli zamówienie klienta jest teraz puste, usuwamy całe zamówienie
+            if (zamowienia[orderIndex].produkty.length === 0) {
+                zamowienia.splice(orderIndex, 1);
+            }
+
+            localStorage.setItem('zamowienia_barman', JSON.stringify(zamowienia));
+            odswiezDane();
+        }
+
+        // Zarządzanie rezerwacją (zwalnianie stolika na mapie)
+        function zakonczPojedynczaRezerwacje(orderIndex, produktIndex, nazwaLozy, czyAnuluj = false) {
+            const akcja = czyAnuluj ? "ANULOWAĆ" : "ZREALIZOWAĆ";
+            if(confirm(`Czy na pewno chcesz ${akcja} rezerwację dla obiektu: ${nazwaLozy}?`)) {
+                
+                let zamowienia = JSON.parse(localStorage.getItem('zamowienia_barman'));
+                
+                // 1. Usuwamy pozycję z listy barmana
+                zamowienia[orderIndex].produkty.splice(produktIndex, 1);
+                if (zamowienia[orderIndex].produkty.length === 0) {
+                    zamowienia.splice(orderIndex, 1);
+                }
+                localStorage.setItem('zamowienia_barman', JSON.stringify(zamowienia));
+
+                // 2. UWALNIAMY MIEJSCE NA MAPIE (kluczowe!)
+                let zajete = JSON.parse(localStorage.getItem('zajete_stoliki')) || [];
+                zajete = zajete.filter(id => id !== nazwaLozy);
+                localStorage.setItem('zajete_stoliki', JSON.stringify(zajete));
+
+                alert(czyAnuluj ? "Rezerwacja anulowana. Miejsce jest ponownie dostępne." : "Rezerwacja oznaczona jako zrealizowana.");
+                odswiezDane();
+            }
+        }
+
+        // Odświeżanie automatyczne co 30 sekund (opcjonalnie)
+        setInterval(odswiezDane, 30000);
+
+        window.onload = odswiezDane;
+    </script>
+</body>
+</html>

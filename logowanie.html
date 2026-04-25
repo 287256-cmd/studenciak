@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logowanie - Bar Studenciak</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="strona-logowania-tlo">
+
+    <div class="kontener-centrowania">
+        <div class="karta-logowania">
+            <div class="logo-male">🎓🍻 STUDENCIAK</div>
+            <h2>Witaj ponownie!</h2>
+            <p class="podtytul">Zaloguj się, aby zamawiać i rezerwować</p>
+            
+            <div class="pole-formularza">
+                <label>Adres E-mail</label>
+                <input type="email" id="email" placeholder="student@pwr.pl">
+            </div>
+
+            <div class="pole-formularza">
+                <label>Hasło</label>
+                <input type="password" id="haslo" placeholder="••••••••">
+            </div>
+
+            <p id="blad-logowania" style="color: #f44336; font-size: 0.85rem; margin-bottom: 15px; display: none;">
+                ❌ Błędne hasło lub email!
+            </p>
+
+            <button onclick="sprawdzLogowanie()" class="przycisk-akcji">WEJDŹ DO BARU</button>
+            
+            <div class="stopka-karty">
+                <p>Nie masz konta? <a href="rejestracja.html">Dołącz do nas</a></p>
+                <a href="index.html" class="link-powrot">← Wróć do strony głównej</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="logowanie.js"></script>
+</body>
+</html>

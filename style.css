@@ -1,50 +1,167 @@
-/* Cała strona (tło i wyśrodkowanie) */
+/* --- 1. USTAWIENIA GLOBALNE --- */
+* { box-sizing: border-box; }
+
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #1a1a1a; /* Ciemnoszare tło */
-    color: #ffffff;            /* Biały tekst */
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #0f0f0f;
+    color: white;
     margin: 0;
+    scroll-behavior: smooth;
+    min-height: 100vh;
+}
+
+/* --- 2. NAWIGACJA --- */
+.pasek-nawigacji {
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background-color: #1a1a1a;
+    border-bottom: 2px solid #ff9800;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo { font-size: 1.8rem; font-weight: bold; color: #ff9800; }
+
+.nawigacja-prawa {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nawigacja-prawa a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nawigacja-prawa a:hover { color: #ff9800; }
+
+.przycisk-logowania {
+    background: transparent;
+    border: 1px solid #ff9800;
+    color: #ff9800;
+    padding: 8px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* --- 3. STRONA GŁÓWNA & MENU --- */
+.baner-glowny {
+    text-align: center;
+    padding: 150px 20px;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.9)), 
+                url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1934&auto=format&fit=crop') center/cover;
+    border-bottom: 5px solid #ff9800;
+}
+
+.baner-glowny h1 { font-size: 5rem; margin: 0; text-shadow: 3px 3px 10px black; }
+.baner-glowny p { font-size: 1.6rem; color: #ff9800; margin-top: 10px; }
+
+#menu-sekcja { padding: 80px 20px; max-width: 1300px; margin: 0 auto; }
+.naglowek-sekcji { text-align: center; margin-bottom: 60px; }
+.linia-ozdobna { width: 80px; height: 4px; background: #ff9800; margin: 0 auto; border-radius: 2px; }
+
+.siatka-menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+
+.karta-dania {
+    background: #1a1a1a;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid #222;
+    position: relative;
+    transition: 0.3s;
+}
+
+.karta-dania:hover { border-color: #ff9800; transform: translateY(-5px); }
+
+.tag-kategoria {
+    position: absolute; top: 15px; right: 15px;
+    background: #333; color: #ff9800; font-size: 0.7rem;
+    padding: 5px 12px; border-radius: 20px; font-weight: bold;
+}
+
+.ikona-potrawy { font-size: 3.5rem; margin-bottom: 20px; display: block; }
+.cena { font-size: 1.5rem; font-weight: bold; color: #ff9800; background: rgba(255, 152, 0, 0.1); padding: 8px 20px; border-radius: 10px; display: inline-block; }
+
+/* PRZYCISK DODAWANIA */
+.btn-dodaj {
+    margin-top: 15px;
+    padding: 12px;
+    width: 100%;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    background: #ff9800;
+    color: black;
+    cursor: pointer;
+    border: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.btn-dodaj:hover { background: #ffb74d; }
+
+/* KLUCZOWA POPRAWKA: Ukrywamy bez !important */
+.sekcja-zakupowa {
+    display: none;
+}
+
+/* --- 4. LOGOWANIE I REJESTRACJA --- */
+.strona-logowania-tlo {
+    background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.95)), 
+                url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1934&auto=format&fit=crop') center/cover;
+    height: 100vh;
+    display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 100vh;         /* Strona zajmuje całą wysokość ekranu */
 }
 
-/* Główny tytuł */
-header h1 {
-    font-size: 3.5rem;
-    color: #ff9800;            /* Pomarańczowy akcent */
-    margin-bottom: 5px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
+.karta-logowania {
+    background: #1a1a1a;
+    padding: 50px 40px;
+    border-radius: 25px;
+    border: 1px solid #333;
+    width: 400px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
 }
 
-/* Tekst pod tytułem */
-header p {
-    font-size: 1.2rem;
-    color: #aaaaaa;
-    margin-bottom: 40px;
+.pole-formularza { text-align: left; margin-bottom: 20px; }
+.pole-formularza label { color: #ff9800; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; }
+.pole-formularza input, .pole-formularza select {
+    width: 100%; padding: 14px; background: #0f0f0f; border: 1px solid #333;
+    border-radius: 12px; color: white; margin-top: 5px;
 }
 
-/* Wygląd przycisków */
-button {
-    background-color: #ff9800;
-    color: #1a1a1a;
-    border: none;
-    padding: 15px 30px;
-    font-size: 1.1rem;
-    font-weight: bold;
-    border-radius: 10px;       /* Zaokrąglone rogi */
-    cursor: pointer;
-    margin: 10px;
-    width: 280px;              /* Stała szerokość przycisków */
-    transition: all 0.3s ease; /* Płynna animacja */
+.przycisk-akcji {
+    width: 100%; background: #ff9800; color: black; font-weight: bold;
+    padding: 16px; border-radius: 12px; border: none; cursor: pointer; transition: 0.3s;
 }
 
-/* Co się dzieje, gdy najedziesz myszką na przycisk */
-button:hover {
-    background-color: #ffb74d; /* Jaśniejszy pomarańczowy */
-    transform: translateY(-5px); /* Guzik lekko podskakuje */
-    box-shadow: 0 10px 20px rgba(255, 152, 0, 0.3); /* Dodaje poświatę */
+/* --- 5. REZERWACJE --- */
+.body-rezerwacje { background-color: #0f0f0f; }
+
+.kontener-rezerwacji {
+    display: flex; justify-content: center; align-items: flex-start;
+    gap: 40px; padding: 50px; max-width: 1300px; margin: 0 auto;
 }
+
+.plan-lokalu {
+    position: relative; width: 800px; height: 420px;
+    background: #f0f0f0; border: 5px solid #333;
+    border-radius: 10px; box-shadow: 0 0 40px rgba(0,0,0,0.5);
+}
+
+.stolik {
+    position: absolute; background: #a1887f; border: 2px solid #5d4037;
+    color: white; display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: bold; cursor: pointer; transition: 0.3s;
+}
+
+.wolny { background: #66bb6a; border-color: #2e7d32; }
+.zajety { background: #ef5350; border-color: #c62828; cursor: not-allowed; }
+.wybrany { background: #ff9800 !important; border-color: white !important; box-shadow: 0 0 15px #ff9800; transform: scale(1.02); }

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twój Koszyk - Studenciak</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="pasek-nawigacji">
+        <div class="logo">🎓🍻 STUDENCIAK</div>
+        <a href="index.html" style="color: white; text-decoration: none;">← Wróć do Baru</a>
+    </nav>
+
+    <div class="sekcja-koszyka" style="margin-top: 50px;">
+        <h2 style="color: #ff9800;">🛒 Twój Koszyk</h2>
+        
+        <div id="lista-koszyka"></div>
+
+        <div class="form-group" style="margin-top: 30px; padding: 20px; background: #222; border-radius: 10px;">
+            <label style="color: #ff9800; font-weight: bold;">Gdzie dostarczyć zamówienie?</label>
+            <select id="wybor-stolika" style="width: 100%; padding: 12px; background: #0f0f0f; color: white; border: 1px solid #444; border-radius: 8px; margin-top: 10px;">
+                <option value="">-- Wybierz numer stolika / loży --</option>
+                <optgroup label="Loże (Jeśli masz rezerwację)">
+                    <option value="Loża 1">Loża 1</option>
+                    <option value="Loża 2">Loża 2</option>
+                    <option value="Loża 3">Loża 3</option>
+                </optgroup>
+                <optgroup label="Stoliki">
+                    <option value="Stolik 4">Stolik 4</option>
+                    <option value="Stolik 5">Stolik 5</option>
+                    <option value="Stolik 6">Stolik 6</option>
+                    <option value="Stolik 7">Stolik 7</option>
+                    <option value="Stolik 8">Stolik 8</option>
+                </optgroup>
+                <optgroup label="Hokery przy Barze">
+                    <option value="Bar 1">Bar 1</option>
+                    <option value="Bar 2">Bar 2</option>
+                    <option value="Bar 3">Bar 3</option>
+                    <option value="Bar 4">Bar 4</option>
+                    <option value="Bar 5">Bar 5</option>
+                    <option value="Bar 6">Bar 6</option>
+                </optgroup>
+            </select>
+            <p style="font-size: 0.8rem; color: #888; margin-top: 5px;">* Barman przyniesie zamówienie prosto do Ciebie.</p>
+        </div>
+
+        <div class="suma-sekcja">
+            <span>Suma całkowita:</span>
+            <span id="suma-koszyka">0,00 zł</span>
+        </div>
+        
+        <button class="przycisk-akcji" onclick="zaplac()">ZAPŁAĆ I ZAMÓW</button>
+    </div>
+
+    <script>
+        function wyswietlKoszyk() {
+            const koszyk = JSON.parse(localStorage.getItem('koszyk')) || [];
+            const lista = document.getElementById('lista-koszyka');
+            let suma = 0;
+
+            if (koszyk.length === 0) {
+                lista.innerHTML = "<p style='text-align:center; padding:20px;'>Twój koszyk jest pusty.</p>";
+                return;
+            }
+
+            lista.innerHTML = "";
+            koszyk.forEach((item, index) => {
+                suma += item.cena;
+                const div = document.createElement('div');
+                div.className = 'element-koszyka';
+                div.innerHTML = `
+                    <span><b>${item.nazwa}</b> ${item.typ === 'rezerwacja' ? '<small>(Loża: '+item.data+')</small>' : ''}</span>
+                    <span>${item.cena},00 zł <button onclick="usunZKoszyka(${index})" style="background:none; color:#f44336; border:none; cursor:pointer; font-weight:bold; margin-left:10px;">Usuń</button></span>
+                `;
+                lista.appendChild(div);
+            });
+            document.getElementById('suma-koszyka').innerText = suma + ",00 zł";
+        }
+
+        function usunZKoszyka(index) {
+            let koszyk = JSON.parse(localStorage.getItem('koszyk'));
+            koszyk.splice(index, 1);
+            localStorage.setItem('koszyk', JSON.stringify(koszyk));
+            wyswietlKoszyk();
+        }
+
+        function zaplac() {
+            let koszyk = JSON.parse(localStorage.getItem('koszyk')) || [];
+            const numerStolika = document.getElementById('wybor-stolika').value;
+
+            if (koszyk.length === 0) return alert("Koszyk jest pusty!");
+            if (!numerStolika) return alert("Proszę wybrać numer stolika, abyśmy wiedzieli gdzie podać zamówienie!");
+
+            let zamówieniaPracownika = JSON.parse(localStorage.getItem('zamowienia_barman')) || [];
+            let obecnyUzytkownik = JSON.parse(localStorage.getItem('zalogowanyUzytkownik'));
+            
+            let noweZamowienie = {
+                klient: obecnyUzytkownik.email,
+                stolik: numerStolika, // ZAPISUJEMY NUMER STOLIKA
+                produkty: koszyk,
+                dataZamowienia: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
+                status: 'Nowe'
+            };
+
+            zamówieniaPracownika.push(noweZamowienie);
+            localStorage.setItem('zamowienia_barman', JSON.stringify(zamówieniaPracownika));
+
+            // Blokowanie loż (jeśli były w koszyku)
+            let zajete = JSON.parse(localStorage.getItem('zajete_stoliki')) || [];
+            koszyk.forEach(item => {
+                if (item.typ === 'rezerwacja') zajete.push(item.nazwa);
+            });
+            localStorage.setItem('zajete_stoliki', JSON.stringify(zajete));
+
+            localStorage.removeItem('koszyk');
+            alert("Płatność udana! Twoje zamówienie zostanie dostarczone do: " + numerStolika);
+            window.location.href = "index.html";
+        }
+
+        window.onload = wyswietlKoszyk;
+    </script>
+</body>
+</html>

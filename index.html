@@ -3,22 +3,241 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bar Studenciak - System Zamówień</title>
+    <title>Bar Studenciak - Oficjalna Strona</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="strona-wizytowka">
 
-    <header>
+    <nav class="pasek-nawigacji">
+        <div class="logo">🎓🍻 STUDENCIAK</div>
+        <div class="nawigacja-prawa" id="nawigacja-dynamiczna">
+            </div>
+    </nav>
+
+    <header class="baner-glowny">
         <h1>Bar Studenciak</h1>
-        <p>Witaj w systemie szybkiej obsługi!</p>
+        <p>Najlepszy klimat i jedzenie w samym sercu kampusu!</p>
     </header>
 
-    <main>
-        <section>
-            <button onclick="alert('Tu będzie menu dla Studenta!')">Jestem Studentem</button>
-            <br> <button onclick="alert('Tu będzie panel dla Barmana!')">Jestem Barmanem</button>
-        </section>
-    </main>
+    <section id="menu-sekcja">
+        <div class="naglowek-sekcji">
+            <h2>🔥 NASZA KARTA DAŃ 🔥</h2>
+            <div class="linia-ozdobna"></div>
+        </div>
 
+        <div class="siatka-menu">
+            <div class="karta-dania">
+                <div class="tag-kategoria">POTRAWA</div>
+                <div class="ikona-potrawy">🍔</div>
+                <h3>Burger Dziekana</h3>
+                <p>Wołowina 200g, bekon, krążki cebulowe, sos BBQ.</p>
+                <div class="cena">34 zł</div>
+                <div class="sekcja-zakupowa">
+                    <button class="btn-dodaj" onclick="dodajDoKoszyka('Burger Dziekana', 34)">Dodaj do koszyka</button>
+                </div>
+            </div>
+
+            <div class="karta-dania">
+                <div class="tag-kategoria">POTRAWA</div>
+                <div class="ikona-potrawy">🍕</div>
+                <h3>Pizza Ostatni Termin</h3>
+                <p>Salami piccante, mozzarella, czerwona cebula.</p>
+                <div class="cena">38 zł</div>
+                <div class="sekcja-zakupowa">
+                    <button class="btn-dodaj" onclick="dodajDoKoszyka('Pizza Ostatni Termin', 38)">Dodaj do koszyka</button>
+                </div>
+            </div>
+
+            <div class="karta-dania">
+                <div class="tag-kategoria">POTRAWA</div>
+                <div class="ikona-potrawy">🍝</div>
+                <h3>Makaron Przed Kolosem</h3>
+                <p>Spaghetti carbonara z boczkiem i parmezanem.</p>
+                <div class="cena">29 zł</div>
+                <div class="sekcja-zakupowa">
+                    <button class="btn-dodaj" onclick="dodajDoKoszyka('Makaron Przed Kolosem', 29)">Dodaj do koszyka</button>
+                </div>
+            </div>
+
+            <div class="karta-dania">
+                <div class="tag-kategoria">POTRAWA</div>
+                <div class="ikona-potrawy">🥗</div>
+                <h3>Sałatka Stypendium</h3>
+                <p>Grillowany kurczak, grzanki i sos Cezar.</p>
+                <div class="cena">26 zł</div>
+                <div class="sekcja-zakupowa">
+                    <button class="btn-dodaj" onclick="dodajDoKoszyka('Sałatka Stypendium', 26)">Dodaj do koszyka</button>
+                </div>
+            </div>
+
+            <div class="karta-dania">
+                <div class="tag-kategoria">PIWO</div>
+                <div class="ikona-potrawy">🍺</div>
+                <h3>Piwo Zaliczeniowe</h3>
+                <p>Klasyczny jasny Lager z zimnego nalewaka.</p>
+                <div class="cena">12 zł</div>
+                <div class="sekcja-zakupowa">
+                    <button class="btn-dodaj" onclick="dodajDoKoszyka('Piwo Zaliczeniowe', 12)">Dodaj do koszyka</button>
+                </div>
+            </div>
+
+            <div class="karta-dania">
+                <div class="tag-kategoria">PIWO</div>
+                <div class="ikona-potrawy">🌾</div>
+                <h3>Pszenica Wyborowa</h3>
+                <p>Mętne piwo pszeniczne z nutą goździków.</p>
+                <div class="cena">15 zł</div>
+                <div class="sekcja-zakupowa">
+                    <button class="btn-dodaj" onclick="dodajDoKoszyka('Pszenica Wyborowa', 15)">Dodaj do koszyka</button>
+                </div>
+            </div>
+
+            <div class="karta-dania">
+                <div class="tag-kategoria">PIWO</div>
+                <div class="ikona-potrawy">🌑</div>
+                <h3>Ciemna Noc</h3>
+                <p>Gęsty, kawowy Stout dla fanów palonego smaku.</p>
+                <div class="cena">16 zł</div>
+                <div class="sekcja-zakupowa">
+                    <button class="btn-dodaj" onclick="dodajDoKoszyka('Ciemna Noc', 16)">Dodaj do koszyka</button>
+                </div>
+            </div>
+
+            <div class="karta-dania">
+                <div class="tag-kategoria">PIWO</div>
+                <div class="ikona-potrawy">🍋</div>
+                <h3>Radler Erasmusa</h3>
+                <p>Połączenie piwa z lemoniadą cytrynową.</p>
+                <div class="cena">11 zł</div>
+                <div class="sekcja-zakupowa">
+                    <button class="btn-dodaj" onclick="dodajDoKoszyka('Radler Erasmusa', 11)">Dodaj do koszyka</button>
+                </div>
+            </div>
+
+            <div class="karta-dania">
+                <div class="tag-kategoria">DRINK</div>
+                <div class="ikona-potrawy">🍹</div>
+                <h3>Szprycer Sesyjny</h3>
+                <p>Aperol, Prosecco i świeża pomarańcza.</p>
+                <div class="cena">19 zł</div>
+                <div class="sekcja-zakupowa">
+                    <button class="btn-dodaj" onclick="dodajDoKoszyka('Szprycer Sesyjny', 19)">Dodaj do koszyka</button>
+                </div>
+            </div>
+
+            <div class="karta-dania">
+                <div class="tag-kategoria">DRINK</div>
+                <div class="ikona-potrawy">🍸</div>
+                <h3>Błękitna Laguna</h3>
+                <p>Vodka, Blue Curacao i lemoniada.</p>
+                <div class="cena">22 zł</div>
+                <div class="sekcja-zakupowa">
+                    <button class="btn-dodaj" onclick="dodajDoKoszyka('Błękitna Laguna', 22)">Dodaj do koszyka</button>
+                </div>
+            </div>
+
+            <div class="karta-dania">
+                <div class="tag-kategoria">DRINK</div>
+                <div class="ikona-potrawy">🧪</div>
+                <h3>Kac Vegas</h3>
+                <p>Gin, tonik, limonka i świeży ogórek.</p>
+                <div class="cena">21 zł</div>
+                <div class="sekcja-zakupowa">
+                    <button class="btn-dodaj" onclick="dodajDoKoszyka('Kac Vegas', 21)">Dodaj do koszyka</button>
+                </div>
+            </div>
+
+            <div class="karta-dania">
+                <div class="tag-kategoria">DRINK</div>
+                <div class="ikona-potrawy">🔥</div>
+                <h3>Strzał w Dziesiątkę</h3>
+                <p>Tequila, sok grejpfrutowy i odrobina chili.</p>
+                <div class="cena">24 zł</div>
+                <div class="sekcja-zakupowa">
+                    <button class="btn-dodaj" onclick="dodajDoKoszyka('Strzał w Dziesiątkę', 24)">Dodaj do koszyka</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 60px; color: #444; border-top: 1px solid #222;">
+        &copy; 2026 Bar Studenciak. Zapraszamy!
+    </footer>
+
+    <script>
+       function aktualizujPasekNawigacji() {
+    console.log("Sprawdzam uprawnienia nawigacji...");
+    
+    const nawigacja = document.getElementById('nawigacja-dynamiczna');
+    const daneZLocalStorage = localStorage.getItem('zalogowanyUzytkownik');
+    const przyciskiZakupowe = document.querySelectorAll('.sekcja-zakupowa');
+
+    let linkiPodstawowe = `
+        <a href="#menu-sekcja">Menu</a>
+        <a href="javascript:void(0)" onclick="wejdzDoRezerwacji()">Rezerwacje</a>
+    `;
+
+    if (daneZLocalStorage && daneZLocalStorage !== "null") {
+        const uzytkownik = JSON.parse(daneZLocalStorage);
+        
+        // 1. Pokaż przyciski "Dodaj do koszyka" (widoczne dla każdego zalogowanego)
+        przyciskiZakupowe.forEach(div => div.style.display = "block");
+
+        // 2. Budujemy pasek dla zalogowanego
+        let htmlPaska = linkiPodstawowe;
+
+        // WARUNEK: Jeśli rola to pracownik, dodaj przycisk do Panelu Barmana
+        if (uzytkownik.rola === "pracownik") {
+            htmlPaska += `<a href="barman.html" style="color: #ff9800; border: 1px solid #ff9800; padding: 5px 10px; border-radius: 5px;">📊 Panel Barmana</a>`;
+        }
+
+        // Dodajemy resztę (Koszyk i Wyloguj)
+        htmlPaska += `
+            <a href="koszyk.html">🛒 Koszyk</a>
+            <button class="przycisk-logowania" onclick="wylogujUzytkownika()">Wyloguj się</button>
+        `;
+
+        nawigacja.innerHTML = htmlPaska;
+
+    } else {
+        // --- NIEZALOGOWANY ---
+        przyciskiZakupowe.forEach(div => div.style.display = "none");
+        
+        nawigacja.innerHTML = linkiPodstawowe + `
+            <a href="logowanie.html"><button class="przycisk-logowania">Zaloguj się</button></a>
+        `;
+    }
+}
+
+        function dodajDoKoszyka(nazwa, cena) {
+            const uzytkownik = localStorage.getItem('zalogowanyUzytkownik');
+            if (!uzytkownik) {
+                alert("⚠️ Ups! Aby dodać " + nazwa + " do koszyka, musisz się najpierw zalogować.");
+                window.location.href = "logowanie.html";
+                return;
+            }
+            let koszyk = JSON.parse(localStorage.getItem('koszyk')) || [];
+            koszyk.push({ nazwa: nazwa, cena: cena, typ: 'jedzenie' });
+            localStorage.setItem('koszyk', JSON.stringify(koszyk));
+            alert("✅ Dodano " + nazwa + " do Twojego koszyka!");
+        }
+
+        function wylogujUzytkownika() {
+            localStorage.removeItem('zalogowanyUzytkownik');
+            localStorage.removeItem('koszyk');
+            location.reload();
+        }
+
+        function wejdzDoRezerwacji() {
+            if (localStorage.getItem('zalogowanyUzytkownik')) {
+                window.location.href = "rezerwacje.html";
+            } else {
+                alert("Zaloguj się, aby rezerwować!");
+                window.location.href = "logowanie.html";
+            }
+        }
+
+        window.onload = aktualizujPasekNawigacji;
+    </script>
 </body>
 </html>

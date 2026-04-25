@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Bar Studenciak</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Studenciak</h1>
+        <p>Zamów ze stolika!</p>
+        <a href="index.html" style="color: white;">Wróć do strony głównej</a>
+    </header>
+
+    <main style="display: flex; gap: 50px; flex-wrap: wrap; justify-content: center; width: 100%;">
+        
+        <section style="width: 300px;">
+            <h2>Nasze Menu</h2>
+            <div id="lista-produktow">
+                </div>
+        </section>
+
+        <section style="width: 300px; background-color: #2a2a2a; padding: 20px; border-radius: 10px;">
+            <h2 style="color: #ff9800;">Twój Koszyk</h2>
+            <ul id="zawartosc-koszyka" style="list-style: none; padding: 0;">
+                <li>Koszyk jest pusty</li>
+            </ul>
+            <hr>
+            <h3>Suma: <span id="suma-koszyka">0</span> zł</h3>
+            <button onclick="zlozZamowienie()" style="width: 100%;">Opłać i Zamów</button>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+
+</body>
+</html>

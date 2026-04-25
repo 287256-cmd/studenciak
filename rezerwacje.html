@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rezerwacje - Bar Studenciak</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="body-rezerwacje">
+
+    <nav class="pasek-nawigacji">
+        <div class="logo">🎓🍻 STUDENCIAK</div>
+        <div class="nawigacja-prawa">
+            <a href="index.html">Strona Główna</a>
+            <a href="index.html#menu-sekcja">Menu</a>
+            <button class="przycisk-logowania" onclick="localStorage.removeItem('zalogowanyUzytkownik'); location.href='index.html'">Wyloguj</button>
+        </div>
+    </nav>
+
+    <div class="kontener-rezerwacji">
+        
+        <div class="mapa-strona">
+            <h2 style="color: #ff9800; margin-bottom: 20px;">Wybierz miejsce na planie</h2>
+            <div class="plan-lokalu" id="sala-barowa">
+                </div>
+        </div>
+
+        <div class="panel-rezerwacji">
+            <h3>TWOJA REZERWACJA</h3>
+            
+            <div class="form-group">
+                <label>Data wizyty</label>
+                <input type="date" id="data-rez" value="2026-04-25">
+            </div>
+
+            <div class="form-group">
+                <label>Godzina</label>
+                <input type="time" id="godzina-rez" value="19:00">
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid #333; margin: 20px 0;">
+
+            <div id="wybrane-info">
+                <p style="color: #666;">Kliknij stolik lub lożę na mapie, aby zobaczyć szczegóły.</p>
+            </div>
+
+            <div class="suma-sekcja">
+                <span>Do zapłaty:</span>
+                <span id="cena-suma" style="color: #ff9800;">0,00 zł</span>
+            </div>
+
+            <button class="przycisk-akcji" onclick="finalizujRezerwacje()">ZAREZERWUJ TERAZ</button>
+        </div>
+
+    </div>
+
+    <script src="rezerwacje.js"></script>
+
+    <div class="sekcja-zakupowa">
+    <button class="przycisk-akcji" onclick="finalizujRezerwacje()">ZAREZERWUJ TERAZ</button>
+</div>
+</body>
+</html>
